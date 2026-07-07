@@ -16,6 +16,7 @@ class TaConfigView extends GetView<TaController> {
     final TextEditingController mesaController = TextEditingController();
     final formKey = GlobalKey<FormState>();
     final isTextAlignCenter = MediaQuery.sizeOf(context).width < 900;
+    final showIconAvatar = MediaQuery.sizeOf(context).height > 700;
 
     return Scaffold(
       backgroundColor: Colors.grey[100],
@@ -36,23 +37,26 @@ class TaConfigView extends GetView<TaController> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // Ícone
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: Colors.blue[700],
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.support_agent,
-                        size: 48,
-                        color: Colors.white,
+                    Visibility(
+                      visible: showIconAvatar,
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: Colors.blue[700],
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.support_agent,
+                          size: 48,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 32),
                     Text(
                       'Terminal de Atendimento',
                       textAlign: isTextAlignCenter ? TextAlign.center : null,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: Colors.black87,
