@@ -30,7 +30,6 @@ class TvHistoricoPainel extends GetView<TvController> {
               ),
             ),
           ),
-
           Expanded(
             child: Obx(() {
               final historico = controller.historico;
@@ -46,7 +45,7 @@ class TvHistoricoPainel extends GetView<TvController> {
               return ListView.separated(
                 itemCount: historico.length,
                 padding: const EdgeInsets.all(24),
-                separatorBuilder: (_, _) =>
+                separatorBuilder: (_, __) =>
                     const Divider(color: Colors.white24, height: 24),
                 itemBuilder: (context, index) {
                   return TvHistoricoItem(
