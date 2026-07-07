@@ -21,7 +21,7 @@ class SaseFeedbackUtils {
       padding: const EdgeInsets.all(24),
       borderRadius: 16,
       icon: Icon(icon, color: Colors.white, size: 40),
-      duration: const Duration(seconds: 4),
+      duration: const Duration(seconds: 2),
       isDismissible: true,
       forwardAnimationCurve: Curves.easeOutBack,
     );
