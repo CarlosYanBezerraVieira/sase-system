@@ -65,6 +65,47 @@ class ChamarProximaHandler extends ActionHandler {
         }
       }
 
+      // --- Notificação para TCs ---
+
+      // 1. Unicast para o TC cuja senha foi chamada
+      final tcChamado = clienteManager.socketDeTc(proximaSenha);
+      if (tcChamado != null) {
+        try {
+          final payloadSuaVez = jsonEncode({
+            'acao': AcaoSase.suaVez.comando,
+            'senha': proximaSenha,
+            'mesa': mesa,
+          });
+          tcChamado.writeln(payloadSuaVez);
+          print('[TC] Notificado "$proximaSenha" → Mesa $mesa');
+        } catch (e) {
+          print('[ERRO] Falha ao notificar TC "$proximaSenha": $e');
+        }
+      }
+
+      // 2. Atualizar posição de todos os outros TCs conectados
+      final tcs = clienteManager.terminaisComunicacao;
+      for (final entry in tcs.entries) {
+        final senha = entry.key;
+        final tcSocket = entry.value;
+
+        if (senha == proximaSenha) continue; // já notificado acima
+
+        final novaPosicao = filaManager.calcularPosicao(senha);
+        if (novaPosicao == null) continue; // senha saiu da fila por algum motivo
+
+        try {
+          final payloadPosicao = jsonEncode({
+            'acao': AcaoSase.posicaoFila.comando,
+            'senha': senha,
+            'posicao': novaPosicao,
+          });
+          tcSocket.writeln(payloadPosicao);
+        } catch (e) {
+          print('[ERRO] Falha ao atualizar posição do TC "$senha": $e');
+        }
+      }
+
       print(
           '[CHAMADA] Senha $proximaSenha chamada para a Mesa $mesa (Enviado para ${tVs.length} TVs)');
 

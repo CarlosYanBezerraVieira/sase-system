@@ -18,8 +18,12 @@ class ClienteManager {
   /// Sockets de Terminais de Atendimento conectados.
   final List<Socket> _terminaisAtendimento = [];
 
-  /// Sockets de Terminais de Visualização conectados.
+  /// Sockets de Terminais de Visualização (TV).
   final List<Socket> _terminaisVisualizacao = [];
+
+  /// Sockets de Terminais de Comunicação (TC), indexados pela senha do usuário.
+  /// Exemplo: {'N015': Socket, 'P003': Socket}
+  final Map<String, Socket> _terminaisComunicacao = {};
 
   /// Registra um socket na lista correspondente ao [tipoCliente].
   void registrar(Socket socket, TipoCliente tipoCliente) {
@@ -33,14 +37,22 @@ class ClienteManager {
       case TipoCliente.tv:
         _terminaisVisualizacao.add(socket);
         break;
+      case TipoCliente.tc:
+        break;
     }
   }
 
-  /// Remove um socket de todas as listas ao desconectar.
+  /// Registra um TC associando sua senha ao socket.
+  void registrarTc(Socket socket, String senha) {
+    _terminaisComunicacao[senha] = socket;
+  }
+
+  /// Remove o socket de qualquer lista que ele pertença.
   void remover(Socket socket) {
     _terminaisSenha.remove(socket);
     _terminaisAtendimento.remove(socket);
     _terminaisVisualizacao.remove(socket);
+    _terminaisComunicacao.removeWhere((_, s) => s == socket);
   }
 
   /// Retorna a lista de Sockets do tipo TV (para broadcast).
@@ -58,10 +70,19 @@ class ClienteManager {
   int get totalConectados =>
       _terminaisSenha.length +
       _terminaisAtendimento.length +
-      _terminaisVisualizacao.length;
+      _terminaisVisualizacao.length +
+      _terminaisComunicacao.length;
 
-  /// Retorna um resumo das conexões ativas.
+  /// Retorna o socket do TC dono da [senha], ou null se não conectado.
+  Socket? socketDeTc(String senha) => _terminaisComunicacao[senha];
+
+  /// Retorna todas as entradas de TCs conectados (senha → socket).
+  Map<String, Socket> get terminaisComunicacao =>
+      Map.unmodifiable(_terminaisComunicacao);
+
+  /// Retorna um resumo textual da quantidade de conexões ativas por tipo.
   String get resumo => 'TS: ${_terminaisSenha.length} | '
       'TA: ${_terminaisAtendimento.length} | '
-      'TV: ${_terminaisVisualizacao.length}';
+      'TV: ${_terminaisVisualizacao.length} | '
+      'TC: ${_terminaisComunicacao.length}';
 }
