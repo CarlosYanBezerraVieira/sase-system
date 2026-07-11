@@ -22,8 +22,11 @@ class SocketService extends GetxService {
   final _messageStream = StreamController<SaseMensagem>.broadcast();
   Stream<SaseMensagem> get messages => _messageStream.stream;
 
-  /// Estabelece a conexão TCP e realiza o handshake com o servidor.
-  Future<void> conectar(TipoCliente tipoCliente) async {
+  /// Estabelece a conexão TCP e registra o listener de mensagens.
+  ///
+  /// [handshake] - payload JSON completo a enviar imediatamente após conectar.
+  /// Método privado: nunca chamado diretamente pelos módulos.
+  Future<void> _conectarBase(Map<String, dynamic> handshake) async {
     if (isConnected.value) return;
 
     try {
@@ -32,31 +35,23 @@ class SocketService extends GetxService {
         AppConstants.serverPort,
         timeout: const Duration(seconds: 5),
       );
-      
+
       isConnected.value = true;
-      debugPrint('[SOCKET] Conectado ao servidor ${AppConstants.serverHost}:${AppConstants.serverPort}');
+      debugPrint('[SOCKET] Conectado em ${AppConstants.serverHost}:${AppConstants.serverPort}');
 
-      // Envia o payload de handshake imediatamente após conectar
-      _enviarJson({
-        'acao': AcaoSase.registrar.comando,
-        'tipo_cliente': tipoCliente.sigla,
-      });
+      // Envia o handshake logo após conectar
+      _enviarJson(handshake);
 
-      // Buffer para tratar pacotes TCP quebrados
+      // Pipeline de recebimento com buffer para pacotes TCP quebrados
       String buffer = '';
-
       _socket!.listen(
         (data) {
           buffer += utf8.decode(data);
-          
           while (buffer.contains('\n')) {
-            final indiceQuebra = buffer.indexOf('\n');
-            final mensagemCompleta = buffer.substring(0, indiceQuebra).trim();
-            buffer = buffer.substring(indiceQuebra + 1);
-
-            if (mensagemCompleta.isNotEmpty) {
-              _processarMensagem(mensagemCompleta);
-            }
+            final idx = buffer.indexOf('\n');
+            final msg = buffer.substring(0, idx).trim();
+            buffer = buffer.substring(idx + 1);
+            if (msg.isNotEmpty) _processarMensagem(msg);
           }
         },
         onError: (error) {
@@ -64,7 +59,7 @@ class SocketService extends GetxService {
           desconectar();
         },
         onDone: () {
-          debugPrint('[INFO SOCKET] O servidor encerrou a conexão.');
+          debugPrint('[SOCKET] Servidor encerrou a conexão.');
           desconectar();
         },
       );
@@ -72,6 +67,27 @@ class SocketService extends GetxService {
       debugPrint('[ERRO SOCKET] Falha ao conectar: $e');
       isConnected.value = false;
     }
+  }
+
+  /// Conecta como um terminal padrão (TS, TA ou TV).
+  ///
+  /// Fachada sobre [_conectarBase] para os módulos existentes.
+  Future<void> conectar(TipoCliente tipoCliente) async {
+    await _conectarBase({
+      'acao': AcaoSase.registrar.comando,
+      'tipo_cliente': tipoCliente.sigla,
+    });
+  }
+
+  /// Conecta como Terminal de Comunicação (TC).
+  ///
+  /// Fachada sobre [_conectarBase] com handshake estendido que inclui [senha].
+  Future<void> conectarComoTc(String senha) async {
+    await _conectarBase({
+      'acao': AcaoSase.registrar.comando,
+      'tipo_cliente': TipoCliente.tc.sigla,
+      'senha': senha,
+    });
   }
 
   /// Converte a string JSON e propaga pelo Stream para os ouvintes (Controllers).

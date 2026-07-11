@@ -35,7 +35,7 @@ class TaView extends GetView<TaController> {
                 ),
                 child: Obx(() {
                   return TaPainelCentral(
-                    key: ValueKey('painelCentral'),
+                    key: const ValueKey('painelCentral'),
                     estado: controller.estado.value,
                     senhaAtual: controller.senhaAtual.value,
                     isPrioritaria: controller.isPrioritaria,

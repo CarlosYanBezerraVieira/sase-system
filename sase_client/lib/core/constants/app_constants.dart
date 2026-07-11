@@ -23,6 +23,7 @@ class AppConstants {
   static const String routeTa = '/ta';
   static const String routeTaAtendimento = '/ta/atendimento';
   static const String routeTv = '/tv';
+  static const String routeTc = '/tc';
 
   //music
   static const String song = "sounds/ding.wav";

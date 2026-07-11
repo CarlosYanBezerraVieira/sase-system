@@ -27,7 +27,9 @@ enum AcaoSase {
   chamarProxima('chamar_proxima'),
   suaVez('sua_vez'),
   filaVazia('fila_vazia'),
-  atualizarPainel('atualizar_painel');
+  atualizarPainel('atualizar_painel'),
+  posicaoFila('posicao_fila'),
+  senhaInvalida('senha_invalida');
 
   final String comando;
   const AcaoSase(this.comando);
@@ -44,7 +46,8 @@ enum AcaoSase {
 enum TipoCliente {
   ts('TS'),
   ta('TA'),
-  tv('TV');
+  tv('TV'),
+  tc('TC');
 
   final String sigla;
   const TipoCliente(this.sigla);

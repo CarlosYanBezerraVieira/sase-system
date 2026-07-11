@@ -15,7 +15,7 @@ class SaseFeedbackUtils {
       title,
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: color.withValues(alpha: 0.9),
+      backgroundColor: color.withOpacity(0.9),
       colorText: Colors.white,
       margin: const EdgeInsets.all(24),
       padding: const EdgeInsets.all(24),

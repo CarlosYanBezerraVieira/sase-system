@@ -9,6 +9,8 @@ import 'package:sase_client/modules/ts/ts_binding.dart';
 import 'package:sase_client/modules/ts/ts_view.dart';
 import 'package:sase_client/modules/tv/tv_binding.dart';
 import 'package:sase_client/modules/tv/tv_view.dart';
+import 'package:sase_client/modules/tc/tc_binding.dart';
+import 'package:sase_client/modules/tc/tc_view.dart';
 
 void main() {
   // Inicializa o binding do Flutter antes de injeções nativas
@@ -55,6 +57,11 @@ class SaseClientApp extends StatelessWidget {
                     onPressed: () => Get.toNamed(AppConstants.routeTv),
                     child: const Text('Abrir Painel de TV (TV)'),
                   ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => Get.toNamed(AppConstants.routeTc),
+                    child: const Text('Acompanhar Minha Senha (TC)'),
+                  ),
                 ],
               ),
             ),
@@ -79,6 +86,11 @@ class SaseClientApp extends StatelessWidget {
           name: AppConstants.routeTv,
           page: () => const TvView(),
           binding: TvBinding(),
+        ),
+        GetPage(
+          name: AppConstants.routeTc,
+          page: () => const TcView(),
+          binding: TcBinding(),
         ),
       ],
     );

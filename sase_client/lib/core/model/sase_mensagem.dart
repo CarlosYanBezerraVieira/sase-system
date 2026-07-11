@@ -7,8 +7,15 @@ class SaseMensagem {
   final String? senha;
   final int? mesa;
   final String? tipo;
+  final int? posicao;
 
-  SaseMensagem({required this.acao, this.senha, this.mesa, this.tipo});
+  SaseMensagem({
+    required this.acao,
+    this.senha,
+    this.mesa,
+    this.tipo,
+    this.posicao,
+  });
 
   /// Converte um mapa JSON cru vindo do Socket em uma instância tipada.
   factory SaseMensagem.fromJson(Map<String, dynamic> json) {
@@ -19,6 +26,7 @@ class SaseMensagem {
       senha: json['senha'] as String?,
       mesa: json['mesa'] as int?,
       tipo: json['tipo'] as String?,
+      posicao: json['posicao'] as int?,
     );
   }
 
@@ -29,6 +37,7 @@ class SaseMensagem {
       if (senha != null) 'senha': senha,
       if (mesa != null) 'mesa': mesa,
       if (tipo != null) 'tipo': tipo,
+      if (posicao != null) 'posicao': posicao,
     };
   }
 }
