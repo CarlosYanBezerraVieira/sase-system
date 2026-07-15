@@ -1,10 +1,10 @@
 # SASE - Sistema de Atendimento por Senha Eletronica
 
-Sistema distribuido para emissao, chamada e exibicao de senhas de atendimento. O projeto e composto por um servidor TCP em Dart e por um cliente Flutter para desktop, com telas para Terminal de Senhas (TS), Terminal de Atendimento (TA) e Terminal de Visualizacao (TV).
+Sistema distribuido para emissao, chamada e exibicao de senhas de atendimento. O projeto e composto por um servidor TCP em Dart e por um cliente Flutter para desktop, com telas para Terminal de Senhas (TS), Terminal de Atendimento (TA), Terminal de Visualizacao (TV) e Terminal de Comunicacao (TC).
 
 ## Visao Geral
 
-O SASE organiza o fluxo de atendimento ao publico usando senhas normais e prioritarias. O Terminal de Senhas gera as senhas, o Servidor centraliza as filas e distribui a proxima senha quando um guiche solicita atendimento, e o Painel de TV exibe em tempo real a senha chamada e o respectivo guiche.
+O SASE organiza o fluxo de atendimento ao publico usando senhas normais e prioritarias. O Terminal de Senhas gera as senhas, o Servidor centraliza as filas e distribui a proxima senha quando um guiche solicita atendimento, o Painel de TV exibe em tempo real a senha chamada e o respectivo guiche, e o Terminal de Comunicacao permite que o proprio cidadao acompanhe sua posicao na fila e receba uma notificacao personalizada quando for chamado.
 
 O sistema utiliza sockets TCP com mensagens JSON delimitadas por quebra de linha (`\n`), mantendo a comunicacao simples entre os modulos.
 
@@ -14,6 +14,7 @@ O sistema utiliza sockets TCP com mensagens JSON delimitadas por quebra de linha
 - **TS - Terminal de Senhas**: gera senhas normais (`N`) e prioritarias (`P`) em ordem crescente e envia ao servidor.
 - **TA - Terminal de Atendimento**: permite configurar o numero do guiche e chamar a proxima senha disponivel.
 - **TV - Terminal de Visualizacao**: recebe atualizacoes do servidor, exibe a senha chamada, mostra historico recente e reproduz alerta sonoro.
+- **TC - Terminal de Comunicacao**: permite ao cidadao digitar sua senha emitida pelo TS e acompanhar em tempo real sua posicao na fila, recebendo uma notificacao direta com o numero do guiche quando for chamado.
 
 ## Regra de Atendimento
 
@@ -56,6 +57,11 @@ sase-system/
 |   |   +-- ts/
 |   |   +-- ta/
 |   |   +-- tv/
+|   |   +-- tc/
+|   |   |   +-- tc_binding.dart
+|   |   |   +-- tc_controller.dart
+|   |   |   +-- tc_view.dart
+|   |   |   +-- widgets/
 |   +-- assets/sounds/
 |   +-- windows/
 +-- README.md
@@ -123,14 +129,16 @@ Na tela inicial do cliente, escolha o modulo desejado:
 - **Terminal de Senhas (TS)** para emitir senhas.
 - **Terminal de Atendimento (TA)** para configurar o guiche e chamar a proxima senha.
 - **Painel de TV (TV)** para acompanhar as chamadas em tempo real.
+- **Acompanhar Minha Senha (TC)** para o cidadao monitorar sua posicao na fila e receber aviso quando for chamado.
 
 ## Fluxo de Uso
 
 1. Inicie o servidor.
 2. Abra uma instancia do cliente como **TV** para exibir o painel de chamadas.
 3. Abra uma instancia como **TS** para gerar senhas normais ou prioritarias.
-4. Abra uma instancia como **TA**, informe o numero do guiche e clique em **Chamar Proxima**.
-5. O servidor entrega a senha ao TA e envia a mesma chamada para todas as TVs conectadas.
+4. O cidadao recebe o comprovante fisico com a senha (ex: `N1`). Opcionalmente, ele pode abrir uma instancia do cliente como **TC**, digitar a senha e clicar em **Acompanhar** para monitorar sua posicao na fila em tempo real pelo proprio dispositivo.
+5. Abra uma instancia como **TA**, informe o numero do guiche e clique em **Chamar Proxima**.
+6. O servidor entrega a senha ao TA, envia a chamada para todas as TVs conectadas e notifica diretamente o TC dono da senha com o numero do guiche onde sera atendido. Os demais TCs aguardando recebem sua posicao atualizada.
 
 ## Compilacao Para Windows
 
@@ -208,6 +216,45 @@ Resposta quando nao ha senha aguardando:
 ```json
 {
   "acao": "fila_vazia"
+}
+```
+
+Handshake do TC (inclui o campo `senha` para identificacao na fila):
+
+```json
+{
+  "acao": "registrar",
+  "tipo_cliente": "TC",
+  "senha": "N1"
+}
+```
+
+Resposta do servidor ao TC com a posicao atual na fila:
+
+```json
+{
+  "acao": "posicao_fila",
+  "senha": "N1",
+  "posicao": 3
+}
+```
+
+Notificacao direta ao TC quando sua senha e chamada (unicast):
+
+```json
+{
+  "acao": "sua_vez",
+  "senha": "N1",
+  "mesa": 2
+}
+```
+
+Erro enviado ao TC quando a senha nao e encontrada em nenhuma fila:
+
+```json
+{
+  "acao": "senha_invalida",
+  "senha": "N999"
 }
 ```
 
