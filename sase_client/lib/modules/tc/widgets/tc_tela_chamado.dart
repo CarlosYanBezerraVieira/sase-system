@@ -32,11 +32,11 @@ class TcTelaChamado extends GetView<TcController> {
                     child: child,
                   );
                 },
-                child: const Icon(Icons.check_circle_outline, size: 100, color: Color(0xFF2E7D32)),
+                child: const Icon(Icons.check_circle_outline,
+                    size: 100, color: Color(0xFF2E7D32)),
               ),
               const SizedBox(height: 32),
             ],
-            
             Text(
               'É SUA VEZ!',
               textAlign: TextAlign.center,
@@ -46,25 +46,21 @@ class TcTelaChamado extends GetView<TcController> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            
-            const SizedBox(height: 24),
-            
+            SizedBox(height: isSmallWatch ? 12 : 24),
             Text(
               'Dirija-se ao',
-              style: TextStyle(color: Colors.white70, fontSize: isSmallWatch ? 18 : 24),
-            ),
-            
-            Obx(() => Text(
-              'Guichê ${controller.mesa.value}',
               style: TextStyle(
-                color: Colors.white,
-                fontSize: isSmallWatch ? 32 : 56,
-                fontWeight: FontWeight.bold,
-              ),
-            )),
-            
-            const SizedBox(height: 48),
-            
+                  color: Colors.white70, fontSize: isSmallWatch ? 18 : 24),
+            ),
+            Obx(() => Text(
+                  'Guichê ${controller.mesa.value}',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: isSmallWatch ? 32 : 56,
+                    fontWeight: FontWeight.bold,
+                  ),
+                )),
+            SizedBox(height: isSmallWatch ? 12 : 48),
             SizedBox(
               width: double.infinity,
               height: isSmallWatch ? 40 : 56,

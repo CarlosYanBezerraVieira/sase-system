@@ -40,29 +40,33 @@ class SaseClientApp extends StatelessWidget {
           name: AppConstants.routeHome,
           page: () => Scaffold(
             body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ElevatedButton(
-                    onPressed: () => Get.toNamed(AppConstants.routeTs),
-                    child: const Text('Abrir Terminal de Senhas (TS)'),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => Get.toNamed(AppConstants.routeTa),
-                    child: const Text('Abrir Terminal de Atendimento (TA)'),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => Get.toNamed(AppConstants.routeTv),
-                    child: const Text('Abrir Painel de TV (TV)'),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => Get.toNamed(AppConstants.routeTc),
-                    child: const Text('Acompanhar Minha Senha (TC)'),
-                  ),
-                ],
+              child: SingleChildScrollView(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () => Get.toNamed(AppConstants.routeTs),
+                      child: const Text('Abrir Terminal de Senhas (TS)'),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => Get.toNamed(AppConstants.routeTa),
+                      child: const Text('Abrir Terminal de Atendimento (TA)'),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => Get.toNamed(AppConstants.routeTv),
+                      child: const Text('Abrir Painel de TV (TV)'),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => Get.toNamed(AppConstants.routeTc),
+                      child: const Text('Acompanhar Minha Senha (TC)'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

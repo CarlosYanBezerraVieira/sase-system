@@ -11,16 +11,19 @@ class TcView extends GetView<TcController> {
 
   @override
   Widget build(BuildContext context) {
+    final isSmallWatch = MediaQuery.of(context).size.width < 300;
+    final isMobile = MediaQuery.of(context).size.width < 600;
     return Scaffold(
+      appBar: isSmallWatch
+          ? null
+          : AppBar(
+              title: const Text('Terminal de Chamados'),
+            ),
       backgroundColor: const Color(0xFF0D1117),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          // Breakpoints de layout
-          final isSmallWatch = constraints.maxWidth < 200;
-          final isMobile = constraints.maxWidth < 600;
-
-          return Obx(
-            () => AnimatedSwitcher(
+      body: Obx(
+        () => Center(
+          child: SingleChildScrollView(
+            child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 400),
               child: switch (controller.estado.value) {
                 TcEstado.entrada => TcTelaEntrada(
@@ -45,8 +48,8 @@ class TcView extends GetView<TcController> {
                   ),
               },
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

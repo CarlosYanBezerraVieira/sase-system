@@ -21,9 +21,9 @@ class TcTelaErro extends GetView<TcController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, size: 80, color: Color(0xFFC62828)),
-            const SizedBox(height: 24),
-            
+            Icon(Icons.error_outline,
+                size: isSmallWatch ? 60 : 80, color: const Color(0xFFC62828)),
+            SizedBox(height: isSmallWatch ? 12 : 24),
             if (!isSmallWatch) ...[
               const Text(
                 'Ops!',
@@ -35,21 +35,18 @@ class TcTelaErro extends GetView<TcController> {
               ),
               const SizedBox(height: 16),
             ],
-            
             Obx(() => Text(
-              controller.mensagemErro.value,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: isSmallWatch ? 16 : 18,
-              ),
-            )),
-            
-            const SizedBox(height: 32),
-            
+                  controller.mensagemErro.value,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: isSmallWatch ? 16 : 18,
+                  ),
+                )),
+            SizedBox(height: isSmallWatch ? 12 : 32),
             SizedBox(
               width: double.infinity,
-              height: isSmallWatch ? 40 : 56,
+              height: isSmallWatch ? 45 : 56,
               child: ElevatedButton(
                 onPressed: controller.reiniciar,
                 style: ElevatedButton.styleFrom(
@@ -68,6 +65,7 @@ class TcTelaErro extends GetView<TcController> {
                 ),
               ),
             ),
+            const SizedBox(height: 32),
           ],
         ),
       ),
