@@ -41,13 +41,12 @@ class TcController extends GetxController {
           mesa.value = mensagem.mesa ?? 0;
           estado.value = TcEstado.chamado;
           // Desconecta automaticamente após 30s — sessão encerrada
-          Future.delayed(const Duration(seconds: 30), _socketService.desconectar);
+          Future.delayed(
+              const Duration(seconds: 30), _socketService.desconectar);
           break;
 
         case AcaoSase.senhaInvalida:
-          mensagemErro.value =
-              'Senha "${senha.value}" não encontrada na fila.\n'
-              'Verifique o número e tente novamente.';
+          mensagemErro.value = 'Senha "${senha.value}" não encontrada na fila.';
           estado.value = TcEstado.erro;
           _socketService.desconectar();
           break;

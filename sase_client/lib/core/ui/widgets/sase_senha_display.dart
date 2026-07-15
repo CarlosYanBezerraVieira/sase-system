@@ -19,7 +19,7 @@ class SaseSenhaDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 64),
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 64),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
