@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../tc_controller.dart';
 
-class TcTelaEntrada extends GetView<TcController> {
+class TcTelaEntrada extends StatefulWidget {
   final bool isSmallWatch;
   final bool isMobile;
 
@@ -13,17 +13,24 @@ class TcTelaEntrada extends GetView<TcController> {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final textController = TextEditingController();
+  State<TcTelaEntrada> createState() => _TcTelaEntradaState();
+}
 
+class _TcTelaEntradaState extends State<TcTelaEntrada> {
+  final TcController controller = Get.find<TcController>();
+  final textController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
     return Center(
       child: Container(
-        constraints: isMobile ? null : const BoxConstraints(maxWidth: 480),
+        constraints:
+            widget.isMobile ? null : const BoxConstraints(maxWidth: 480),
         padding: const EdgeInsets.all(24.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (!isSmallWatch) ...[
+            if (!widget.isSmallWatch) ...[
               const Icon(Icons.person_pin, size: 80, color: Color(0xFF1E88E5)),
               const SizedBox(height: 24),
               const Text(
@@ -60,9 +67,10 @@ class TcTelaEntrada extends GetView<TcController> {
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-              height: isSmallWatch ? 40 : 56,
+              height: widget.isSmallWatch ? 40 : 56,
               child: ElevatedButton(
-                onPressed: () => controller.iniciarAcompanhamento(textController.text),
+                onPressed: () =>
+                    controller.iniciarAcompanhamento(textController.text),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF1E88E5),
                   shape: RoundedRectangleBorder(
@@ -72,7 +80,7 @@ class TcTelaEntrada extends GetView<TcController> {
                 child: Text(
                   'Acompanhar',
                   style: TextStyle(
-                    fontSize: isSmallWatch ? 16 : 20,
+                    fontSize: widget.isSmallWatch ? 16 : 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
