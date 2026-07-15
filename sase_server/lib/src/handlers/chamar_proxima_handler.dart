@@ -43,6 +43,7 @@ class ChamarProximaHandler implements ActionHandler {
     } else {
       _notificarTVs(proximaSenha, mesa);
       _notificarTCs(proximaSenha, mesa);
+      _notificarTA(socket, proximaSenha);
 
       print('[CHAMADA] Senha $proximaSenha chamada para a Mesa $mesa');
 
@@ -80,6 +81,16 @@ class ChamarProximaHandler implements ActionHandler {
       }
     }
     print('[TV] Enviado para ${tVs.length} TVs conectadas.');
+  }
+
+  /// Notifica o Terminal de Atendimento (TA) que a senha está pronta para atendimento.
+  void _notificarTA(Socket socket, String proximaSenha) {
+    final payloadTa = jsonEncode({
+      'acao': AcaoSase.suaVez.comando,
+      'senha': proximaSenha,
+    });
+    socket.writeln(payloadTa);
+    print('[TA] Notificado "$proximaSenha" para o TA solicitante.');
   }
 
   /// Gerencia as notificações específicas para os Terminais de Comunicação (TC).
